@@ -18,7 +18,7 @@ else:
     MOD = "ReReSkate-Box_Creator"; GAME = Path(r"C:\ReReSkate")
     BLENDER = Path(r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"); STUDIO = MILADY / "vendor/ReSkate Studio/reskate_cli.exe"
     DONOR, WORK = HERE.parent / "work/donor/donor.glb", HERE.parent / "work"
-    PAGES = {"dolls": ROOT / "remilia-3d-pack/v2/Toybox moves test.html", "bros": ROOT / "remilia-3d-pack/v2/BROBOX moves test.html"}
+    PAGES = {b: Path("E:/projects/skatebox/pages_3.0") / f"{b}.html" for b in ("dolls", "bros")}   # out of the released Boxmates 3.0
     BOXES = ROOT / "box-characters-for-games"; LIGHT, MOVES = BOXES / "make_light.py", {b: BOXES / b / "moves_by_group.json" for b in PAGES}
     NORMAL_GAME, BROWSER = Path(r"C:\reskate"), {}
 DATA = GAME / "Mods/.reskate_plugin_data" / MOD

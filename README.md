@@ -17,7 +17,7 @@ You can also make your own doll or boy in the game, or paste a character code. T
 About five minutes.
 
 1. **Close the game.**
-2. **Download the zip**: `Boxmates-Skatebox-1.0.0.zip` (897 MB), under [Releases](../../releases).
+2. **Download the zip**: `Boxmates-Skatebox-1.1.0.zip` (938 MB), under [Releases](../../releases).
 3. **Open your ReSkate folder.** That is the folder with `Skate.exe` in it.
 4. **Unpack the zip there.** Right-click the zip, choose *Extract All*, and pick your ReSkate folder. If Windows asks to combine folders, say yes. Now check that it looks like this:
 
@@ -51,7 +51,7 @@ Every time you want to make someone:
 3. Press **Skate as this**. Making one takes one to two minutes. **You can close the window and keep skating while it works.** A message tells you when it is ready.
 4. Press **Ctrl+J** again. Your character is under **Ready-made**, **Made by you**, and stays there.
 
-**Character codes.** Every look has a code that starts with `BXD1` (doll) or `BXB1` (boy). **Copy my code** puts yours on the clipboard to send to a friend; **Paste a code** puts theirs in the window. A piece your version does not have is replaced by a standard one, and the mod tells you which. The character maker reads your clipboard only when you press Paste a code, and only a code goes to the game.
+**Character codes.** Every look has a code that starts with `BXD1` (doll) or `BXB1` (boy). [Boxmates](https://radgoul.github.io/boxmates/) version 3 has the same codes: copy one there and paste it here, no 3D model needed. **Copy my code** puts yours on the clipboard to send to a friend; **Paste a code** puts theirs in the window. A piece your version does not have is replaced by a standard one, and the mod tells you which. Brows and tattoos are left out, and a Bonkler code (`BXK1`) does not work here: the finished Bonklers are under **Ready-made**. The character maker reads your clipboard only when you press Paste a code, and only a code goes to the game.
 
 # Buttons
 
@@ -97,7 +97,7 @@ This is a fan-made mod. It is not from EA, Full Circle or the ReSkate team.
 # What is in this repository
 The code, menu pictures and settings of the mod (`mod/`) and of the character maker (`maker/`). The characters and the two box pages are only in the zip, so use the zip to play.
 
-SHA-256 of the zip: `da06a0df08252bccf882cda900db0bc798138f505e715fea49e5242f25347e01`
+SHA-256 of the zip: `342370ff7e18d4ebbac8828803861ea14fd825277b9fc95c4a4b0cc1c554fbf1`
 
 Skatebox is the first of the ReReSkate mods.
 

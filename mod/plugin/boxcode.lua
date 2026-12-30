@@ -7,6 +7,8 @@ local NUMBERS = {{"F", "face"}, {"S", "skin"}, {"I", "iris"}}
 local WORDS = {{"E", "eyes"}, {"M", "mouth"}, {"U", "blush"}}
 local LABEL = {hair = "hair", hat = "hat", ears = "headband", glasses = "glasses", stache = "face extra", paint = "face paint", earrings = "earrings", top = "top", dress = "dress", bottom = "bottoms", feet = "shoes", neck = "neck", bag = "bag", eyes = "eyes", mouth = "mouth", blush = "cheeks"}
 
+local EXTRAS = {W = "brows", V = "tattoo"}   -- Boxmates has these, Skatebox does not
+
 local function signs(n, long)
     local s = ""
     for _ = 1, long do
@@ -56,16 +58,21 @@ function M.write(box, look)
     return s .. "-" .. check(s)
 end
 
--- {box, look, swapped}, or nil and what is wrong in plain words.
+-- {box, look, swapped, left}, or nil and what is wrong in plain words.
 function M.read(text, known)
-    local all = string.match(string.upper(text), "BX[DB]1%-[A-Z0-9%-]+")
-    if not all then return nil, "There is no character code in that." end
+    text = string.upper(string.sub(text, 1, 4000))
+    local all = string.match(text, "BX[DB]1%-[A-Z0-9%-]+")
+    if not all then
+        if string.match(text, "BXK%d+%-") then return nil, "That is a Bonkler code. Skatebox can only make dolls and boys. Finished Bonklers are under Ready-made." end
+        if string.match(text, "BX[A-Z]%d+%-") then return nil, "That code is from a newer version. Look for a newer Skatebox." end
+        return nil, "There is no character code in that."
+    end
     local body, last = string.match(all, "^(.+)%-([A-Z0-9]+)$")
     if not body or check(body) ~= last then return nil, "That code is not complete, or has a typing mistake." end
     local box = if string.sub(all, 3, 3) == "D" then "dolls" else "bros"
     local here = known[box]
     if not here then return nil, "This version cannot make that kind." end
-    local look, swapped = {face = here.start.face, skin = 0, w = {}, c = {}}, {}
+    local look, swapped, left, told = {face = here.start.face, skin = 0, w = {}, c = {}}, {}, {}, {}
     for part in string.gmatch(string.sub(body, 6), "[^%-]+") do
         local k, v = string.sub(part, 1, 1), string.sub(part, 2)
         local slot, number, word = field(SLOTS, k), field(NUMBERS, k), field(WORDS, k)
@@ -83,9 +90,12 @@ function M.read(text, known)
         elseif word then
             local name = known_name(here[word], v)
             if name then look[word] = name else swapped[#swapped + 1] = LABEL[word] end
+        elseif EXTRAS[k] and not told[k] then
+            told[k] = true   -- two tattoos are said once
+            left[#left + 1] = EXTRAS[k]
         end
     end
     if look.w.dress then look.w.top, look.w.bottom, look.c.top, look.c.bottom = nil, nil, nil, nil end
-    return {box = box, look = look, swapped = swapped}
+    return {box = box, look = look, swapped = swapped, left = left}
 end
 return M

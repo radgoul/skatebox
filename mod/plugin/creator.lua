@@ -171,7 +171,10 @@ function C.import(text)
     C.past[#C.past + 1] = {box = got.box, look = copy(C.look[got.box])}
     C.box, C.last, C.look[got.box], C.scroll, C.focus = got.box, got.box, got.look, 0, 1
     ask()
-    C.said = if #got.swapped > 0 then "Not in your version, so swapped: " .. table.concat(got.swapped, ", ") .. "." else nil
+    local said = {}
+    if #got.swapped > 0 then said[1] = "Not in your version, so swapped: " .. table.concat(got.swapped, ", ") .. "." end
+    if #got.left > 0 then said[#said + 1] = "Left out: " .. table.concat(got.left, ", ") .. "." end
+    C.said = if #said > 0 then table.concat(said, " ") else nil
     return true, C.said
 end
 
