@@ -1,0 +1,21 @@
+{
+  "api": 1,
+  "entry": "plugin/main.lua",
+  "side": "client",
+  "permissions": [
+    "variants",
+    "menu",
+    "console",
+    "overlay",
+    "ui.screen",
+    "input",
+    "files",
+    "audio.ui"
+  ],
+  "variants": {
+    "folder": "characters",
+    "order": [
+      "doll_01_everyday_1"
+    ]
+  }
+}
